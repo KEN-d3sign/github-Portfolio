@@ -19,16 +19,16 @@
   line-height: 1;
   text-align: center;
 }
-</style>
+.project[data-category="illustration"] .cover img,.project[data-category="typography"] .cover img,.project[data-category="poster"] .cover img{object-fit:contain}.arrow{display:none!important}.motion-player{max-width:100%;max-height:100%;width:100%;background:#000}.thumbs:empty{display:none}</style>
 </head>
 <body>
 <nav class="nav"><div class="container nav-inner"><a class="brand" href="index.html">YH</a><a class="back" href="index.html">Home</a></div></nav>
-<main class="container"><header class="hero"><div class="eyebrow">Multimedia design / Selected work</div><h1>Graphic &amp;<br>Visual Design</h1><p class="intro">A collection of photography and poster design projects exploring composition, lighting, colour and visual storytelling.</p></header>
-<div class="section-top"><div><div class="eyebrow">Project showcase</div><h2>Explore the work</h2></div><span class="count" id="projectCount">10 projects</span></div>
-<div class="filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All Works</button><button class="filter" data-filter="photography" aria-pressed="false">Photography</button><button class="filter" data-filter="poster" aria-pressed="false">Poster Design</button></div>
+<main class="container"><header class="hero"><div class="eyebrow">Multimedia design / Selected work</div><h1>Graphic &amp;<br>Visual Design</h1><p class="intro">A collection of photography, illustration, poster design, typography and motion graphics exploring visual storytelling.</p></header>
+<div class="section-top"><div><div class="eyebrow">Project showcase</div><h2>Explore the work</h2></div><span class="count" id="projectCount">15 projects</span></div>
+<div class="filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All Works</button><button class="filter" data-filter="photography" aria-pressed="false">Photography</button><button class="filter" data-filter="poster" aria-pressed="false">Poster Design</button><button class="filter" data-filter="illustration" aria-pressed="false">Digital Illustration</button><button class="filter" data-filter="typography" aria-pressed="false">Typography</button><button class="filter" data-filter="motion" aria-pressed="false">Motion Graphics</button></div>
 <section class="gallery" id="gallery" aria-label="Visual design projects"></section></main>
 <footer class="footer"><div class="container"><div class="footer-grid"><div class="footer-brand"><a class="footer-logo" href="index.html">YH</a></div><div><h2 class="footer-heading">Explore</h2><nav class="footer-links"><a href="index.html">Home</a><a href="index.html#work">Projects</a><a href="index.html#about">About Me</a></nav></div><div><h2 class="footer-heading">Projects</h2><nav class="footer-links"><a href="myjpj.html">MyJPJ Redesign</a><a href="echo-studio.html">Echo Studio</a></nav></div><div><h2 class="footer-heading">Contact</h2><nav class="footer-links"><a href="mailto:yapyh0@gmail.com">yapyh0@gmail.com</a><a href="tel:+60122871613">+60 12-287 1613</a></nav></div></div><div class="footer-bottom">© 2026 Yap Yong Han. All rights reserved.</div></div></footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true"><div class="modal-head"><div><h2 class="modal-title" id="modalTitle"></h2><div class="modal-sub" id="modalCategory"></div></div><button class="modal-close" id="closeModal" aria-label="Close gallery">×</button></div><div class="modal-stage"><button class="arrow" id="prev" aria-label="Previous image">‹</button><div class="image-holder"><img class="modal-image" id="modalImage" alt=""><div class="modal-fallback" id="modalFallback"></div></div><button class="arrow" id="next" aria-label="Next image">›</button></div><div class="modal-bottom"><div class="modal-info"><span id="counter"></span><a id="fullImage" href="#" target="_blank" rel="noopener noreferrer">Open full-size image</a></div><div class="thumbs" id="thumbs" aria-label="Choose an image"></div></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true"><div class="modal-head"><div><h2 class="modal-title" id="modalTitle"></h2><div class="modal-sub" id="modalCategory"></div></div><button class="modal-close" id="closeModal" aria-label="Close gallery">×</button></div><div class="modal-stage"><button class="arrow" id="prev" aria-label="Previous image">‹</button><div class="image-holder"><img class="modal-image" id="modalImage" alt=""><video id="motionPlayer" class="motion-player" controls playsinline preload="none" style="display:none"></video><div class="modal-fallback" id="modalFallback"></div></div><button class="arrow" id="next" aria-label="Next image">›</button></div><div class="modal-bottom"><div class="modal-info"><span id="counter"></span><a id="fullImage" href="#" target="_blank" rel="noopener noreferrer">Open full-size image</a></div><div class="thumbs" id="thumbs" aria-label="Choose an image"></div></div></div>
 <script>
 const numbered=(prefix,n)=>Array.from({length:n},(_,i)=>`${prefix}-${String(i+1).padStart(2,'0')}.jpg`);
 const projects=[
@@ -41,11 +41,16 @@ const projects=[
  {title:'Rule of Thirds',category:'photography',label:'Photography',description:'Composition studies exploring subject placement and visual balance.',images:['Rules of Third-01.JPG','Rules of Third-02.JPG']},
  {title:'Negative Space',category:'photography',label:'Photography',description:'A composition study using empty space to draw attention to the subject.',images:['Negative Space-01.JPG']},
  {title:'Melting Ice World',category:'poster',label:'Poster Design',description:'A visual poster design project.',images:['Poster-Melting Ice World.jpg']},
- {title:'The Truth Behind Your Food',category:'poster',label:'Poster Design',description:'A visual poster design project.',images:['Poster-The Truth Behind Your Food.jpg']}
+ {title:'The Truth Behind Your Food',category:'poster',label:'Poster Design',description:'A visual poster design project.',images:['Poster-The Truth Behind Your Food.jpg']},
+ {title:'Low Poly Parrot',category:'illustration',label:'Digital Illustration',description:'A colourful parrot illustration built from geometric shapes.',images:['Parrot.webp']},
+ {title:'Manga Tiger',category:'illustration',label:'Digital Illustration',description:'A monochrome tiger illustration exploring linework and texture.',images:['Manga-Tiger.webp']},
+ {title:'Game On',category:'poster',label:'Poster Design',description:'A neon-inspired poster for a gaming tournament.',images:['Poster-Game on.webp']},
+ {title:'Alphabet Redesign',category:'typography',label:'Typography',description:'An alphabet redesign inspired by architectural forms.',images:['Alphabet-Redesign.webp']},
+ {title:'Motion Graphic Video',category:'motion',label:'Motion Graphics',description:'A short motion graphics project combining animated visuals and music.',images:['Motion-Graphic-thumbnail.jpg'],video:'Motions-Graphic-with-song.mp4'}
 ];
 // The screenshot list contains two additional portrait files (45DSR-01/02) plus four other portrait sets.
 const gallery=document.getElementById('gallery');
-projects.forEach((p,i)=>{const b=document.createElement('button');b.className='project';b.type='button';b.dataset.category=p.category;b.setAttribute('aria-label',`Open ${p.title} gallery`);const cover=document.createElement('div');cover.className='cover';const img=document.createElement('img');img.src=p.images[0];img.alt=`${p.title} project cover`;img.loading='lazy';img.onerror=()=>{img.style.display='none'};cover.append(img);const body=document.createElement('div');body.className='project-body';body.innerHTML=`<div class="project-meta"><span>${p.label}</span><span>${p.images.length} ${p.images.length===1?'image':'images'}</span></div><h3>${p.title}</h3><p>${p.description}</p><div class="view">View project</div>`;b.append(cover,body);b.addEventListener('click',()=>openModal(i));gallery.append(b)});
+projects.forEach((p,i)=>{const b=document.createElement('button');b.className='project';b.type='button';b.dataset.category=p.category;b.setAttribute('aria-label',`Open ${p.title} gallery`);const cover=document.createElement('div');cover.className='cover';const img=document.createElement('img');img.src=p.images[0];img.alt=`${p.title} project cover`;img.loading='lazy';img.onerror=()=>{img.style.display='none'};cover.append(img);const body=document.createElement('div');body.className='project-body';body.innerHTML=`<div class="project-meta"><span>${p.label}</span><span>${p.video?'Video':`${p.images.length} ${p.images.length===1?'image':'images'}`}</span></div><h3>${p.title}</h3><p>${p.description}</p><div class="view">View project</div>`;b.append(cover,body);b.addEventListener('click',()=>openModal(i));gallery.append(b)});
 document.querySelectorAll('.filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(el=>{el.classList.toggle('active',el===btn);el.setAttribute('aria-pressed',String(el===btn))});let visible=0;document.querySelectorAll('.project').forEach(el=>{el.hidden=btn.dataset.filter!=='all'&&el.dataset.category!==btn.dataset.filter;if(!el.hidden)visible++});document.getElementById('projectCount').textContent=`${visible} ${visible===1?'project':'projects'}`}));
 const modal=document.getElementById('modal'),modalImage=document.getElementById('modalImage'),fallback=document.getElementById('modalFallback');let currentProject=0,currentImage=0,lastFocus=null;
 // Keep thumbnails mounted and cache nearby images to avoid rebuilding the gallery on every click.
@@ -77,13 +82,20 @@ function openModal(i){
  document.body.classList.add('modal-open');buildThumbs();renderModal();
  document.getElementById('closeModal').focus();
 }
+const player=document.getElementById("motionPlayer");
 function closeModal(){
+ player.pause();player.removeAttribute("src");player.load();player.style.display="none";
  imageRequest++;modal.classList.remove('show');modal.setAttribute('aria-hidden','true');
  document.body.classList.remove('modal-open');if(lastFocus)lastFocus.focus();
 }
 function renderModal(){
  const p=projects[currentProject],src=p.images[currentImage],request=++imageRequest;
  document.getElementById('modalTitle').textContent=p.title;
+ document.getElementById('modalCategory').textContent=p.label;
+ const bottom=document.querySelector('.modal-bottom');
+ bottom.style.display=p.video?'none':'';
+ if(p.video){modalImage.style.display='none';fallback.style.display='none';player.style.display='block';player.poster=p.images[0];if(player.getAttribute('src')!==p.video)player.src=p.video;return;}
+ player.style.display='none';
  document.getElementById('modalCategory').textContent=p.label;
  document.getElementById('counter').textContent=`${currentImage+1} / ${p.images.length}`;
  document.getElementById('fullImage').href=src;
@@ -111,6 +123,6 @@ function renderModal(){
  preloadNeighbors();
 }
 function step(n){const total=projects[currentProject].images.length;currentImage=(currentImage+n+total)%total;renderModal()}
-document.getElementById('closeModal').addEventListener('click',closeModal);document.getElementById('prev').addEventListener('click',()=>step(-1));document.getElementById('next').addEventListener('click',()=>step(1));modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(!modal.classList.contains('show'))return;if(e.key==='Escape')closeModal();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);if(e.key==='Tab'){const focusables=[...modal.querySelectorAll('button,a')].filter(el=>el.getClientRects().length);const first=focusables[0],last=focusables[focusables.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
+document.getElementById('closeModal').addEventListener('click',closeModal);document.getElementById('prev').addEventListener('click',()=>step(-1));document.getElementById('next').addEventListener('click',()=>step(1));modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(!modal.classList.contains('show'))return;if(e.key==='Escape')closeModal();if(!projects[currentProject].video&&e.key==='ArrowLeft')step(-1);if(!projects[currentProject].video&&e.key==='ArrowRight')step(1);if(e.key==='Tab'){const focusables=[...modal.querySelectorAll('button,a')].filter(el=>el.getClientRects().length);const first=focusables[0],last=focusables[focusables.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}});
 </script>
 </body></html>
